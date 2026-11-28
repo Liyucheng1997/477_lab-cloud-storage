@@ -46,7 +46,9 @@ async function handleApi(req, res, url) {
       if (!(req.headers['content-type'] || '').includes('application/json')) throw new api.HttpError(415, '请求格式不正确');
       body = await readBody(req);
     }
-    const ip = req.socket.remoteAddress || '';
+    // 经本机反向代理进来的请求，用代理传来的真实访客 IP 做限流
+    let ip = req.socket.remoteAddress || '';
+    if (/^(::1|127\.|::ffff:127\.)/.test(ip)) ip = String(req.headers['cf-connecting-ip'] || req.headers['x-real-ip'] || ip);
     const result = api.dispatch(req.method, url.pathname, Object.fromEntries(url.searchParams), body, user, { ip, token }) || {};
     const headers = {};
     if (result._session !== undefined) {
@@ -96,7 +98,7 @@ api.seedDemoFlow();
 api.runStorageBilling();
 setInterval(() => { try { api.runStorageBilling(); } catch (e) { console.error(e); } }, 3600000).unref();
 
-server.listen(PORT, () => {
+server.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`跨境云仓已启动： http://localhost:${PORT}`);
   console.log('管理员初始密码见 data/管理员初始密码.txt（首次启动时生成）');
 });

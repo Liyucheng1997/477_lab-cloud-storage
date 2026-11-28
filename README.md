@@ -39,6 +39,7 @@ node server.js
 | 变量 | 作用 | 默认 |
 | --- | --- | --- |
 | `PORT` | 端口 | `3477` |
+| `HOST` | 监听地址，放在反向代理后面时设为 `127.0.0.1` | 全部网卡 |
 | `DATA_DIR` | 数据库存放目录 | `./data` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | 首次启动时创建的管理员账号 | `admin@yuncang.local` / 随机 |
 | `DEMO` | 设为 `0` 关闭演示账号和“体验演示后台”按钮 | 开启 |

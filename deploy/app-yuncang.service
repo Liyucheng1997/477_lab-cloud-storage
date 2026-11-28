@@ -1,0 +1,19 @@
+# 安装到 /etc/systemd/system/app-yuncang.service
+[Unit]
+Description=app-yuncang (跨境云仓)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/apps/yuncang
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=4477
+Environment=DATA_DIR=/opt/apps/yuncang/data
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+MemoryMax=300M
+
+[Install]
+WantedBy=multi-user.target
