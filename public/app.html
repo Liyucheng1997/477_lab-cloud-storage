@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>后台 · 欧陆云仓</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/icons.js"></script>
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="side">
+    <a class="brand" href="/"><span class="logo-mark" id="logo"></span><span><b>欧陆云仓</b><span id="roleName">商家后台</span></span></a>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <div class="user-chip"><span class="avatar" id="avatar"></span><div><b id="uName"></b><span id="uSub"></span></div><button class="icon-btn" id="logoutBtn" title="退出登录" aria-label="退出登录"></button></div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <div class="topbar">
+      <button class="tb-round menu-btn" id="menuBtn" aria-label="打开菜单"></button>
+      <span class="sp"></span>
+      <a class="balance-pill" id="balance" href="#/finance" hidden><span>账户余额</span><b id="balanceNum"></b></a>
+      <button class="tb-round" id="themeBtn" aria-label="切换深色模式"></button>
+    </div>
+    <main class="content" id="content"><div class="loading"><div class="spinner"></div></div></main>
+  </div>
+</div>
+<div class="toast-host" id="toasts"></div>
+<script src="/js/app.js"></script>
+</body>
+</html>

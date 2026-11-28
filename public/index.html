@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欧陆云仓 · 欧洲海外仓一件代发，面向中国跨境卖家</title>
+<meta name="description" content="欧陆云仓在德国、波兰、法国、西班牙、意大利设有本土仓，为国内跨境电商商家提供头程入仓、仓储管理、一件代发、退货换标与在线后台。">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/icons.js"></script>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><span class="logo-mark"><i data-icon="warehouse" data-size="17"></i></span>欧陆云仓</a>
+    <nav class="nav-links">
+      <a href="#services">服务</a>
+      <a href="#network">仓库网络</a>
+      <a href="#pricing">费用试算</a>
+      <a href="#track">物流查询</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="切换深色模式"></button>
+      <a class="btn btn-md hide-s" href="/login">登录</a>
+      <a class="btn btn-md btn-primary" href="/register">免费开户</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="hero">
+  <canvas class="hero-fluid" id="fluid"></canvas>
+  <div class="wrap">
+    <span class="eyebrow"><i data-icon="globe" data-size="15"></i>欧洲本土仓 · 一件代发</span>
+    <h1>货放在欧洲仓，<br>订单<em>当天就发</em></h1>
+    <p class="lead">为国内跨境卖家准备的欧洲云仓：头程到仓、上架、拣货、打包、尾程派送、退货，全部在一个后台里完成，库存和每一笔费用实时可查。</p>
+    <div class="hero-cta">
+      <a class="btn btn-lg btn-primary" href="/register">免费开户</a>
+      <button class="btn btn-lg" id="demoBtn" hidden>体验演示后台</button>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat"><b id="stWh">–</b><span>个欧洲本土仓</span></div>
+      <div class="stat"><b id="stArea">–</b><span>平方米仓储面积</span></div>
+      <div class="stat"><b id="stCountry">–</b><span>个可派送国家</span></div>
+      <div class="stat"><b id="stCarrier">–</b><span>家合作承运商</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Services</div>
+      <h2>从到港到签收，一站做完</h2>
+      <p>你只管在国内备货和运营店铺，欧洲这一段交给仓库。</p>
+    </div>
+    <div class="grid-3">
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="send" data-size="22"></i></div><h3>一件代发</h3><p>订单在后台创建或批量导入，仓库审核后拣货、打包、贴单发出，物流轨迹自动回写。</p></div>
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="inbound" data-size="22"></i></div><h3>头程入仓</h3><p>支持海运、空运、中欧班列、卡航和快递到仓。在线做入库预报，到仓后清点上架并回传实收数量。</p></div>
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="layers" data-size="22"></i></div><h3>库存管理</h3><p>按仓库、按 SKU 查看可用、锁定和在途数量，每一次增减都有流水可追溯，低库存自动提醒。</p></div>
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="undo" data-size="22"></i></div><h3>退货处理</h3><p>买家退件退回本地仓，质检后良品重新上架、不良品销毁，避免货物跨境退回的高额成本。</p></div>
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="truck" data-size="22"></i></div><h3>多渠道尾程</h3><p>对接 DHL、DPD、GLS、Colissimo、Correos、BRT 等本土与跨国渠道，下单时自动比价选最省的一条。</p></div>
+      <div class="card svc reveal"><div class="svc-ico"><i data-icon="wallet" data-size="22"></i></div><h3>透明计费</h3><p>预存款扣费，运费、操作费、仓储费逐笔入账。下单前先看到价格，取消订单费用原路退回。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="flow">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">How it works</div>
+      <h2>四步开始发货</h2>
+    </div>
+    <div class="flow">
+      <div class="card step reveal"><h3>开户建品</h3><p>注册账号，录入商品的 SKU、重量和尺寸，系统据此计算运费与仓储费。</p></div>
+      <div class="card step reveal"><h3>预报发货</h3><p>选择目的仓创建入库预报，按单号把货发往仓库，随时查看在途状态。</p></div>
+      <div class="card step reveal"><h3>到仓上架</h3><p>仓库签收清点，实收数量计入可用库存，可以立刻用来接单。</p></div>
+      <div class="card step reveal"><h3>下单出库</h3><p>手动建单或导入平台订单，仓库当日处理，买家在本地 1–3 天收货。</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="network">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Network</div>
+      <h2>仓库网络</h2>
+      <p>货放在离买家最近的仓，尾程更便宜，到货更快。可以同时使用多个仓分仓备货。</p>
+    </div>
+    <div class="grid-3" id="whGrid"></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">Pricing</div>
+      <h2>费用一目了然</h2>
+      <p>没有开户费和月租。用多少算多少，下面是当前执行的标准价。</p>
+    </div>
+    <div class="price-grid">
+      <div class="card fee-list reveal" id="feeList"></div>
+      <div class="card panel-pad reveal">
+        <h3>运费试算</h3>
+        <form id="quoteForm" class="fgrid">
+          <label class="field"><span>目的国</span><select class="input" name="country" id="qCountry"></select></label>
+          <label class="field"><span>发货仓库</span><select class="input" name="warehouse_id" id="qWh"><option value="">全部仓库比价</option></select></label>
+          <label class="field"><span>单件重量（kg）</span><input class="input" name="weight_kg" type="number" step="0.01" min="0.01" value="0.8" required></label>
+          <label class="field"><span>件数</span><input class="input" name="qty" type="number" min="1" value="1" required></label>
+          <div class="field full"><span>单件尺寸（cm，长 × 宽 × 高）</span>
+            <div class="dims">
+              <input class="input" name="length_cm" type="number" step="0.1" min="0" value="30" aria-label="长">
+              <input class="input" name="width_cm" type="number" step="0.1" min="0" value="20" aria-label="宽">
+              <input class="input" name="height_cm" type="number" step="0.1" min="0" value="10" aria-label="高">
+            </div>
+          </div>
+          <div class="full"><button class="btn btn-md btn-primary" type="submit">计算运费</button></div>
+        </form>
+        <div class="quote-out" id="quoteOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="track">
+  <div class="wrap">
+    <div class="track-box">
+      <div class="sec-head reveal" style="margin-bottom:24px">
+        <div class="sec-tag">Tracking</div>
+        <h2>物流查询</h2>
+        <p style="margin:0 auto">输入云仓订单号或运单号，查看包裹当前状态。</p>
+      </div>
+      <form class="track-bar reveal" id="trackForm">
+        <i data-icon="search" data-size="18"></i>
+        <input name="no" placeholder="例如 YC2611280001" autocomplete="off" required aria-label="订单号或运单号">
+        <button class="btn btn-md btn-primary" type="submit">查询</button>
+      </form>
+      <div class="card track-result" id="trackResult"></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-tag">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="card faq reveal">
+      <details><summary>开户需要什么条件？有没有最低发货量？<i data-icon="plus" data-size="18"></i></summary><p>用邮箱注册即可开户，没有开户费和最低发货量要求。入库前请先在后台录入商品资料并充值预存款。</p></details>
+      <details><summary>货物怎么发到欧洲仓？<i data-icon="plus" data-size="18"></i></summary><p>你可以用自己的货代，也可以联系我们安排头程。无论哪种方式，都需要先在后台创建入库预报，并把入库单号贴在外箱上，仓库凭单号签收。</p></details>
+      <details><summary>欧洲的 VAT 和 EORI 怎么处理？<i data-icon="plus" data-size="18"></i></summary><p>在欧洲仓储并销售货物，需要你在仓库所在国注册 VAT 税号，进口清关需要 EORI 号。我们可以协助对接合作的税务代理，具体请在开户后联系客服。</p></details>
+      <details><summary>运费是怎么算的？<i data-icon="plus" data-size="18"></i></summary><p>按计费重计算：取实际重量与体积重（长 × 宽 × 高 ÷ 5000）中较大的一个，按 0.5 kg 向上取整。首重 1 kg 含在起步价内，超出部分按续重单价计费。可用上面的试算工具直接比价。</p></details>
+      <details><summary>订单多久能发出？<i data-icon="plus" data-size="18"></i></summary><p>工作日当地时间 14:00 前审核通过的订单当天出库，之后的订单次日出库。旺季时效可能顺延，后台会显示每个订单的实时状态。</p></details>
+      <details><summary>带电、液体、超大件可以入仓吗？<i data-icon="plus" data-size="18"></i></summary><p>内置电池的商品需要在建品时勾选“含电池”，并提供 MSDS 等资料。纯电池、液体、危险品和单件超过 30 kg 的货物请先联系客服确认。</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <div class="reveal">
+      <div class="sec-tag">Contact</div>
+      <div class="sec-head" style="margin-bottom:0">
+        <h2>留下联系方式，<br>顾问一个工作日内回复</h2>
+        <p>告诉我们你的品类和大概的月单量，我们帮你估算入仓方案和成本。</p>
+      </div>
+      <ul>
+        <li><i data-icon="check" data-size="18"></i>免费测算头程 + 仓储 + 尾程的综合成本</li>
+        <li><i data-icon="check" data-size="18"></i>根据销售国家建议分仓方案</li>
+        <li><i data-icon="check" data-size="18"></i>协助对接 VAT 与清关代理</li>
+      </ul>
+    </div>
+    <form class="card panel-pad reveal" id="leadForm">
+      <div class="fgrid">
+        <label class="field"><span>称呼</span><input class="input" name="name" required maxlength="60"></label>
+        <label class="field"><span>公司 / 店铺</span><input class="input" name="company" maxlength="100"></label>
+        <label class="field"><span>手机 / 微信 / 邮箱</span><input class="input" name="contact" required maxlength="120"></label>
+        <label class="field"><span>月发货量</span>
+          <select class="input" name="volume"><option>500 单以内</option><option>500–3000 单</option><option>3000–10000 单</option><option>10000 单以上</option></select>
+        </label>
+        <label class="field full"><span>想了解的内容</span><textarea class="input" name="message" maxlength="1000" placeholder="例如：主营宠物用品，主要卖意大利和德国，想了解入仓流程和报价"></textarea></label>
+        <div class="full"><button class="btn btn-lg btn-primary" type="submit">提交咨询</button><div class="form-msg" id="leadMsg" role="status"></div></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© <span id="year"></span> 欧陆云仓 · 欧洲海外仓与一件代发</span>
+    <span><a href="/login">商家登录</a> · <a href="/register">免费开户</a> · <a href="#track">物流查询</a></span>
+  </div>
+</footer>
+
+<script src="/js/site.js"></script>
+<script type="module">
+  import { createFluid } from '/js/fluid.js';
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && document.documentElement.dataset.theme !== 'dark') {
+    const hero = document.getElementById('hero');
+    const fluid = createFluid(document.getElementById('fluid'), hero);
+    if (fluid) {
+      fluid.start();
+      new IntersectionObserver(([e]) => (e.isIntersecting ? fluid.start() : fluid.stop())).observe(hero);
+    }
+  }
+</script>
+</body>
+</html>

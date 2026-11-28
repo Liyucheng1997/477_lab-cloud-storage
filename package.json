@@ -1,0 +1,14 @@
+{
+  "name": "yuncang",
+  "version": "1.0.0",
+  "description": "跨境云仓：面向国内跨境电商商家的欧洲海外仓官网 + 商家后台 + 仓库管理端",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "UNLICENSED",
+  "private": true
+}

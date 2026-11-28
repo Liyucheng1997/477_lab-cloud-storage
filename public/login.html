@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · 欧陆云仓</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<script src="/js/icons.js"></script>
+</head>
+<body>
+<main class="auth-page">
+  <a class="brand" href="/"><span class="logo-mark"><i data-icon="warehouse" data-size="17"></i></span>欧陆云仓</a>
+
+  <div class="card auth-card" id="loginCard">
+    <h1>登录</h1>
+    <p>进入商家后台管理库存与订单</p>
+    <form id="loginForm">
+      <label class="field"><span>邮箱</span><input class="input" name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>密码</span><input class="input" name="password" type="password" autocomplete="current-password" required></label>
+      <div class="form-msg err" id="loginMsg" role="alert"></div>
+      <button class="btn btn-lg btn-primary" type="submit">登录</button>
+    </form>
+    <div id="demoWrap" hidden>
+      <div class="divider">或者</div>
+      <button class="btn btn-lg" id="demoBtn" type="button">不注册，先看演示后台</button>
+    </div>
+    <div class="auth-alt">还没有账号？<a href="/register">免费开户</a></div>
+  </div>
+
+  <div class="card auth-card" id="regCard" hidden>
+    <h1>免费开户</h1>
+    <p>一分钟完成，开户不收取任何费用</p>
+    <form id="regForm">
+      <label class="field"><span>公司 / 店铺名称</span><input class="input" name="company" required maxlength="100"></label>
+      <div class="fgrid">
+        <label class="field"><span>联系人</span><input class="input" name="contact" required maxlength="60"></label>
+        <label class="field"><span>手机号</span><input class="input" name="phone" required maxlength="40" autocomplete="tel"></label>
+      </div>
+      <label class="field"><span>微信号（选填）</span><input class="input" name="wechat" maxlength="60"></label>
+      <label class="field"><span>登录邮箱</span><input class="input" name="email" type="email" autocomplete="username" required></label>
+      <label class="field"><span>密码（至少 8 位）</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <div class="form-msg err" id="regMsg" role="alert"></div>
+      <button class="btn btn-lg btn-primary" type="submit">开户并进入后台</button>
+    </form>
+    <div class="auth-alt">已有账号？<a href="/login">直接登录</a></div>
+  </div>
+</main>
+<script>
+(function () {
+  fillIcons();
+  const $ = (s) => document.querySelector(s);
+  const isReg = location.pathname === '/register';
+  $('#loginCard').hidden = isReg;
+  $('#regCard').hidden = !isReg;
+  if (isReg) document.title = '免费开户 · 欧陆云仓';
+  async function post(path, body) {
+    const res = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || '网络异常，请稍后再试');
+    return data;
+  }
+  fetch('/api/auth/me').then((r) => { if (r.ok) location.replace('/app'); });
+  fetch('/api/public/meta').then((r) => r.json()).then((m) => { if (m.demo) $('#demoWrap').hidden = false; }).catch(() => {});
+  function bind(form, msg, path) {
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type=submit]');
+      btn.disabled = true; msg.textContent = '';
+      try { await post(path, Object.fromEntries(new FormData(form))); location.href = '/app'; }
+      catch (err) { msg.textContent = err.message; btn.disabled = false; }
+    };
+  }
+  bind($('#loginForm'), $('#loginMsg'), '/api/auth/login');
+  bind($('#regForm'), $('#regMsg'), '/api/auth/register');
+  $('#demoBtn').onclick = async () => {
+    try { await post('/api/auth/demo', {}); location.href = '/app'; } catch (err) { $('#loginMsg').textContent = err.message; }
+  };
+})();
+</script>
+</body>
+</html>
