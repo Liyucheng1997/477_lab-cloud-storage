@@ -51,6 +51,10 @@ node server.js
 3. 设置 `DEMO=0`，修改管理员密码。
 4. 定期备份 `data/yuncang.db`（SQLite 单文件）。
 
+## 自动部署
+
+推送到 `main` 后，GitHub Actions（`.github/workflows/deploy.yml`）会通过 SSH 让服务器拉取代码并重启服务。部署密钥在服务器上被限制为只能执行 `/usr/local/bin/deploy-yuncang`（内容见 `deploy/deploy-yuncang.sh`）。服务器地址和密钥存在仓库 Secrets 里。
+
 ## 目前没有做的
 
 - 没有对接承运商接口：运单号由仓库发货时手工填写，物流轨迹由仓库补录，不会自动打印面单或同步承运商轨迹。
